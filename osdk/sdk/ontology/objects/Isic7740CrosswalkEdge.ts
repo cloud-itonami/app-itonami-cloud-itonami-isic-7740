@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LicenseRecord } from './LicenseRecord.js';
+import type { Isic7740ConceptNode } from './Isic7740ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReviewSchedule {
+export namespace Isic7740CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedReviewer'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'relatedLicenseRecordId'
-    | 'reviewType'
-    | 'scheduledDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredBySchedules: LicenseRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7740ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedReviewer'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedReviewer: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace ReviewSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ReviewSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedLicenseRecordId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relatedLicenseRecordId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ReviewSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReviewSchedule, ReviewSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7740CrosswalkEdge, Isic7740CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReviewSchedule.Props = keyof ReviewSchedule.Props,
-  > = $Osdk.Instance<ReviewSchedule, OPTIONS, K>;
+    K extends keyof Isic7740CrosswalkEdge.Props = keyof Isic7740CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7740CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReviewSchedule.Props = keyof ReviewSchedule.Props,
+    K extends keyof Isic7740CrosswalkEdge.Props = keyof Isic7740CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReviewSchedule extends $ObjectTypeDefinition {
+export interface Isic7740CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReviewSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7740CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReviewSchedule.ObjectSet;
-    props: ReviewSchedule.Props;
-    linksType: ReviewSchedule.Links;
-    strictProps: ReviewSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ReviewSchedule';
-    description: 'A scheduled review operation created when the schedule-review-operation proposal is committed.';
-    displayName: 'Review Schedule';
+    objectSet: Isic7740CrosswalkEdge.ObjectSet;
+    props: Isic7740CrosswalkEdge.Props;
+    linksType: Isic7740CrosswalkEdge.Links;
+    strictProps: Isic7740CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7740CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7740 concepts to external registries.';
+    displayName: 'ISIC-7740 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface ReviewSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredBySchedules: $ObjectMetadata.Link<LicenseRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic7740ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedReviewer'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedReviewer: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface ReviewSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ReviewSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'MappingRelation'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedLicenseRecordId'
+       *   display name: 'OntologyVerificationState'
        */
-      relatedLicenseRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewType'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ReviewSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ReviewSchedule';
+    rid: 'ri.Isic7740CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReviewSchedule = {
+export const Isic7740CrosswalkEdge = {
   type: 'object',
-  apiName: 'ReviewSchedule',
+  apiName: 'Isic7740CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReviewSchedule',
+    rid: 'ri.Isic7740CrosswalkEdge',
   },
-} satisfies ReviewSchedule & { internalDoNotUseMetadata: { rid: string } } as ReviewSchedule;
+} satisfies Isic7740CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7740CrosswalkEdge;

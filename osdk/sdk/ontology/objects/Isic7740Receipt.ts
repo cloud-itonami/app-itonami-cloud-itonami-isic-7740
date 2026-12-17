@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LeaseProposal } from './LeaseProposal.js';
-import type { RoyaltyReport } from './RoyaltyReport.js';
-import type { InfringementConcern } from './InfringementConcern.js';
-import type { ReviewSchedule } from './ReviewSchedule.js';
+import type { Isic7740SchemeEntry } from './Isic7740SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LicenseRecord {
+export namespace Isic7740Receipt {
   export type PropertyKeys =
-    | 'coverageScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ipPortfolioRef'
-    | 'isVerified'
-    | 'licenseAgreementId'
-    | 'registeredAt'
-    | 'registrationStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly affectingConcerns: $SingleLinkAccessor<InfringementConcern>;
-    readonly coveringReports: $SingleLinkAccessor<RoyaltyReport>;
-    readonly coveringSchedules: $SingleLinkAccessor<ReviewSchedule>;
-    readonly targetingProposals: $SingleLinkAccessor<LeaseProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7740SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageScope'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace LicenseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,33 +70,39 @@ export namespace LicenseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IpPortfolioRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ipPortfolioRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LicenseAgreementId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly licenseAgreementId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RootCid'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationStatus'
+     *   display name: 'SchemeEntryId'
      */
-    readonly registrationStatus: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace LicenseRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LicenseRecord, LicenseRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7740Receipt, Isic7740Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LicenseRecord.Props = keyof LicenseRecord.Props,
-  > = $Osdk.Instance<LicenseRecord, OPTIONS, K>;
+    K extends keyof Isic7740Receipt.Props = keyof Isic7740Receipt.Props,
+  > = $Osdk.Instance<Isic7740Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LicenseRecord.Props = keyof LicenseRecord.Props,
+    K extends keyof Isic7740Receipt.Props = keyof Isic7740Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LicenseRecord extends $ObjectTypeDefinition {
+export interface Isic7740Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LicenseRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7740Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LicenseRecord.ObjectSet;
-    props: LicenseRecord.Props;
-    linksType: LicenseRecord.Links;
-    strictProps: LicenseRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LicenseRecord';
-    description: 'A registered IP-portfolio or license-agreement record that must exist and be verified before any proposal can proceed through the governor pipeline.';
-    displayName: 'License Record';
+    objectSet: Isic7740Receipt.ObjectSet;
+    props: Isic7740Receipt.Props;
+    linksType: Isic7740Receipt.Links;
+    strictProps: Isic7740Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7740Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7740.';
+    displayName: 'ISIC-7740 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface LicenseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectingConcerns: $ObjectMetadata.Link<InfringementConcern, false>;
-      coveringReports: $ObjectMetadata.Link<RoyaltyReport, false>;
-      coveringSchedules: $ObjectMetadata.Link<ReviewSchedule, false>;
-      targetingProposals: $ObjectMetadata.Link<LeaseProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7740SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageScope'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface LicenseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,33 +205,39 @@ export interface LicenseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IpPortfolioRef'
+       *   display name: 'OntologyVerificationState'
        */
-      ipPortfolioRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseAgreementId'
+       *   display name: 'RepositoryAnchorId'
        */
-      licenseAgreementId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RootCid'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationStatus'
+       *   display name: 'SchemeEntryId'
        */
-      registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface LicenseRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LicenseRecord';
+    rid: 'ri.Isic7740Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LicenseRecord = {
+export const Isic7740Receipt = {
   type: 'object',
-  apiName: 'LicenseRecord',
+  apiName: 'Isic7740Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LicenseRecord',
+    rid: 'ri.Isic7740Receipt',
   },
-} satisfies LicenseRecord & { internalDoNotUseMetadata: { rid: string } } as LicenseRecord;
+} satisfies Isic7740Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7740Receipt;
